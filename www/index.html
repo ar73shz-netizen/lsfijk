@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسا همراه | ساخت کارت اپل آیدی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6fb;--sf:rgba(255,255,255,.82);--tx:#2b2b3a;--mu:#6f6f82;--ln:#e3dff0;--ac:#3b82f6;--rd:#ef4444;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.7;background:linear-gradient(135deg,#ffe4ec 0%,#fff0d9 22%,#e9f8dc 44%,#dbf1ff 66%,#ece2ff 100%) fixed}
+header{background:linear-gradient(90deg,#1d6bff,#ff3b4d);color:#fff;text-align:center;padding:12px 16px;box-shadow:0 4px 16px rgba(60,60,120,.25)}
+header b{display:block;font-size:22px;font-weight:800}header span{font-size:14px;opacity:.95}
+main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:20px;font-weight:800;margin:6px 0 2px}
+p.sub{margin:0 0 14px;color:var(--mu);font-size:14px}
+.tabs,.seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:3px;margin-bottom:16px}
+.seg{margin:12px 0}
+.tabs button,.seg button{flex:1;border:0;background:none;color:var(--mu);font:inherit;padding:8px;border-radius:9px;cursor:pointer}
+.tabs button.on,.seg button.on{background:linear-gradient(90deg,#3b82f6,#a855f7);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{position:relative}
+.tile>button.pick{border:0;border-radius:16px;padding:0;background:none;cursor:pointer;width:100%;font:inherit;color:inherit;text-align:center}
+canvas{width:100%;display:block;border-radius:14px}
+.nm{font-size:13px;color:var(--mu)}
+.mini{position:absolute;top:6px;border:0;border-radius:10px;font:inherit;font-size:12px;padding:2px 9px;cursor:pointer;background:rgba(0,0,0,.55);color:#fff}
+.mini.fl{right:6px}.mini.dl{left:6px}.arm{background:var(--rd)!important;color:#fff!important}
+.add{border:2px dashed #c9c2e0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1.586;color:var(--mu);font-size:14px;background:var(--sf);cursor:pointer;font-family:inherit}
+.add b{font-size:30px;font-weight:400;line-height:1}
+.screen{display:none}.screen.on{display:block}
+.back{background:none;border:0;color:var(--ac);font:inherit;padding:4px 0;cursor:pointer;margin-bottom:6px}
+.prev canvas{border-radius:16px;box-shadow:0 8px 24px rgba(60,40,120,.28)}
+#out{touch-action:none;cursor:grab}
+label{display:block;font-size:13px;color:var(--mu);margin:14px 0 4px}
+label.g{margin:18px 0 0;color:var(--tx);font-weight:600}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;direction:ltr;text-align:left}
+select{direction:rtl;text-align:right}
+.q{display:flex;gap:8px;align-items:center;margin-top:8px}.q span{color:var(--mu);width:18px;text-align:center}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{width:100%;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(90deg,#3b82f6,#a855f7);color:#fff;font:inherit;font-weight:600;font-size:16px;padding:13px;cursor:pointer}
+.btn.alt{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
+.hint{font-size:13px;color:var(--mu);margin:8px 2px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.r3 .btn{margin:0;font-size:14px;padding:10px 4px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk button{width:46px;height:46px;border:1px solid var(--ln);border-radius:12px;background:#fff;font-size:26px;cursor:pointer;padding:4px}
+.pk svg{width:100%;height:100%;fill:#6366f1}
+.rw{display:flex;gap:10px;align-items:center;margin-top:10px}.rw>*{flex:1}
+input[type=color]{padding:2px;height:42px}input[type=range]{padding:0}
+.dr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.res{font-size:18px;font-weight:700;direction:ltr;text-align:center}.res small{display:block;font-weight:400;font-size:14px;color:var(--mu);direction:rtl}
+.ar{display:flex;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px;margin-bottom:10px;align-items:center}
+.ar canvas{width:120px;flex:none;cursor:pointer;border-radius:8px}
+.ar div.m{flex:1;min-width:0;font-size:14px}.ar small{color:var(--mu);display:block}
+.ar .bs{display:flex;flex-direction:column;gap:6px}
+.ar .bs button{border:0;border-radius:10px;background:#fff;font:inherit;font-size:13px;padding:6px 10px;cursor:pointer;color:var(--ac)}
+.ar .bs button.d{color:var(--rd)}
+.empty{text-align:center;color:var(--mu);padding:40px 0}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#2b2b3a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><b>رسا همراه</b><span>ساخت کارت اپل آیدی</span></header>
+<main>
+<div class="tabs" id="tabs"><button id="tc" class="on">کارت‌ها</button><button id="td">تبدیل تاریخ</button><button id="ta">بایگانی</button></div>
+
+<section class="screen on" id="s1">
+  <p class="sub">یک کارت انتخاب کن یا کارت جدید اضافه کن. با «پشت/رو» هر دو طرف را ببین.</p>
+  <div class="grid" id="designs"></div>
+</section>
+
+<section class="screen" id="s2">
+  <button class="back" id="b2">‹ کارت‌ها</button>
+  <h1>اطلاعات کارت</h1>
+  <div class="prev"><canvas id="live" width="1012" height="638"></canvas></div>
+  <label>First &amp; last name</label><input id="f_name" autocomplete="off">
+  <label>Apple id</label><input id="f_id" autocomplete="off" autocapitalize="off">
+  <label>Pass id</label><input id="f_pid" autocomplete="off" autocapitalize="off">
+  <label>Pass mail</label><input id="f_pm" autocomplete="off" autocapitalize="off">
+  <label>Birthday</label><input id="f_bd" type="date">
+  <label class="g">Security questions</label>
+  <div class="q"><span>1.</span><input id="f_q1" autocomplete="off"></div>
+  <div class="q"><span>2.</span><input id="f_q2" autocomplete="off"></div>
+  <div class="q"><span>3.</span><input id="f_q3" autocomplete="off"></div>
+  <button class="btn" id="prep">آماده‌سازی کارت</button>
+</section>
+
+<section class="screen" id="s3">
+  <button class="back" id="b3">‹ بازگشت</button>
+  <h1>کارت آماده است</h1>
+  <div class="seg"><button class="on" id="t0">صفحه اول</button><button id="t1">صفحه دوم</button></div>
+  <div class="prev"><canvas id="out" width="1012" height="638"></canvas></div>
+  <p class="hint">هر متن یا شکل را روی کارت بکش تا جابه‌جا شود. برای ویرایش، رویش بزن.</p>
+  <div class="box">
+    <div class="r3"><button class="btn" id="aLogo">لوگو</button><button class="btn" id="aEmo">ایموجی</button><button class="btn" id="aVec">وکتور</button></div>
+    <input type="file" id="fLogo" accept="image/*" hidden>
+    <div class="pk" id="pk"></div>
+  </div>
+  <div class="box" id="sp">
+    <div id="spt" class="hint" style="margin:0">یک متن یا شکل را روی کارت انتخاب کن.</div>
+    <div id="spc" hidden>
+      <div class="rw" id="fr"><select id="fs"></select><button class="btn alt" id="aFont" style="margin:0">افزودن فونت</button></div>
+      <input type="file" id="fFont" accept=".ttf,.otf,.woff,.woff2" hidden>
+      <div class="rw"><span>اندازه</span><input type="range" id="sz"></div>
+      <div class="rw"><span>رنگ</span><input type="color" id="cl"></div>
+      <button class="btn alt" id="all">اعمال فونت و رنگ روی همه متن‌ها</button>
+      <button class="btn alt" id="del" style="color:var(--rd)">حذف این شکل</button>
+    </div>
+  </div>
+  <button class="btn alt" id="reset">بازگشت به پیش‌فرض کارت</button>
+  <button class="btn alt" id="mkdef">ثبت این چیدمان به‌عنوان پیش‌فرض کارت</button>
+  <button class="btn" id="save">ذخیره عکس کارت در گالری</button>
+  <button class="btn alt" id="share">اشتراک‌گذاری در شبکه‌های اجتماعی</button>
+  <div class="box" id="cap"></div>
+  <button class="btn alt" id="copy">کپی متن هشدار</button>
+</section>
+
+<section class="screen" id="s4">
+  <button class="back" id="b4">‹ کارت‌ها</button>
+  <h1>کارت جدید</h1>
+  <div class="prev"><canvas id="cprev" width="1012" height="638"></canvas></div>
+  <label>نام کارت</label><input id="c_name" style="direction:rtl;text-align:right" placeholder="مثلاً کارت من">
+  <label>رنگ‌ها: شروع، پایان، متن</label>
+  <div class="dr"><input type="color" id="c_1" value="#2c3e50"><input type="color" id="c_2" value="#4ca1af"><input type="color" id="c_t" value="#ffffff"></div>
+  <button class="btn" id="c_add">افزودن کارت</button>
+</section>
+
+<section class="screen" id="s5">
+  <h1>بایگانی</h1>
+  <p class="sub">هر کارتی که آماده می‌کنی اینجا ذخیره می‌شود.</p>
+  <div id="arch"></div>
+</section>
+
+<section class="screen" id="s6">
+  <h1>تبدیل تاریخ</h1>
+  <label>نوع تبدیل</label>
+  <select id="dt">
+    <option value="jg" selected>شمسی به میلادی</option><option value="gj">میلادی به شمسی</option>
+    <option value="hj">قمری به شمسی</option><option value="jh">شمسی به قمری</option>
+    <option value="gh">میلادی به قمری</option><option value="hg">قمری به میلادی</option>
+  </select>
+  <label>سال / ماه / روز</label>
+  <div class="dr"><input id="dy" inputmode="numeric" placeholder="سال"><input id="dm" inputmode="numeric" placeholder="ماه"><input id="dd" inputmode="numeric" placeholder="روز"></div>
+  <button class="btn" id="dgo">تبدیل</button>
+  <button class="btn alt" id="dtd">درج تاریخ امروز</button>
+  <div class="box res" id="dres">—</div>
+  <p class="hint">تقویم قمری بر پایه‌ی ام‌القری است و ممکن است یک روز با رؤیت هلال محلی تفاوت داشته باشد.</p>
+</section>
+</main>
+<div id="toast"></div>
+
+<script>
+var WARN="⚠️ بعد از وارد کردن اپل آیدی حتما از طریق تنظیمات گزینه find my را خاموش کنید و یا در صورت خاموش بودن find my به هیچ وجه روشن نکنید در صورت عدم توجه به موارد بالا مسئولیت بروز هرگونه مشکل بر عهده خریدار می باشد.";
+var T0=[{n:"شب",a:"#1d1d1f",b:"#48484a",t:"#ffffff"},{n:"نقره‌ای",a:"#f5f5f7",b:"#bcbcc2",t:"#1d1d1f"},{n:"اقیانوس",a:"#0a84ff",b:"#5e5ce6",t:"#ffffff"},{n:"غروب",a:"#ff9f0a",b:"#ff375f",t:"#ffffff"},{n:"نعنا",a:"#30d158",b:"#0a8f94",t:"#ffffff"},{n:"رز",a:"#ff6482",b:"#bf5af2",t:"#ffffff"}];
+var DEF={t0:{x:56,y:92},name:{x:56,y:190},aid:{x:56,y:280},pid:{x:56,y:370},pm:{x:56,y:460},bd:{x:56,y:550},t1:{x:56,y:92},q1:{x:56,y:190},q2:{x:56,y:320},q3:{x:56,y:450}};
+var FB="Vazirmatn,system-ui,sans-serif",$=function(i){return document.getElementById(i)};
+var VP={star:"M50 5L61 38L95 38L67 58L78 92L50 71L22 92L33 58L5 38L39 38Z",heart:"M50 88C10 56 10 20 34 15C44 13 50 22 50 28C50 22 56 13 66 15C90 20 90 56 50 88Z",circle:"M50 5A45 45 0 1 0 50.01 5Z",diamond:"M50 5L95 50L50 95L5 50Z",bolt:"M58 5L20 55L45 55L38 95L80 40L55 40Z"};
+var VEC={};for(var k0 in VP)VEC[k0]=new Path2D(VP[k0]);
+var EMO=["😀","😍","🔥","⭐","❤️","👑","🍎","💎","🎁","✅","🚀","🌈","🎯","💳","🔒","📱"];
+function ld(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var T=ld("aic_T",T0),L=ld("aic_L",{}),AR=ld("aic_A",[]),AF=ld("aic_F",[]),sel=0,side=0,cur=null,selK=null,tside={},boxes={},IM={};
+function cl(o){return JSON.parse(JSON.stringify(o))}
+function lay(l){var o={};for(var k in DEF)o[k]=Object.assign({},(l&&l[k])||DEF[k]);o.ex=cl((l&&l.ex)||[]);return o}
+function tIdx(t){for(var i=0;i<T.length;i++)if(T[i].n==t.n&&T[i].a==t.a&&T[i].b==t.b)return i;return -1}
+function img(e){var i=IM[e.id];if(!i){i=IM[e.id]=new Image();i.onload=refresh;i.src=e.v}return i}
+
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.toggle("on",s.id===id)});
+ $("tabs").style.display=(id==="s1"||id==="s5"||id==="s6")?"flex":"none";
+ $("tc").classList.toggle("on",id==="s1");$("td").classList.toggle("on",id==="s6");$("ta").classList.toggle("on",id==="s5");window.scrollTo(0,0)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2800)}
+function data(){return{name:$("f_name").value.trim(),aid:$("f_id").value.trim(),pid:$("f_pid").value.trim(),pm:$("f_pm").value.trim(),bd:$("f_bd").value,q1:$("f_q1").value.trim(),q2:$("f_q2").value.trim(),q3:$("f_q3").value.trim()}}
+function arm(b,fn,txt){var t0=b.textContent;b.onclick=function(e){e.stopPropagation();if(b.classList.contains("arm")){fn();return}b.classList.add("arm");b.textContent=txt;setTimeout(function(){b.classList.remove("arm");b.textContent=t0},2500)}}
+function wrap(c,text,w,max){var ls=[],cu="";String(text).split(" ").forEach(function(wd){var t=cu?cu+" "+wd:wd;if(c.measureText(t).width>w&&cu){ls.push(cu);cu=wd}else cu=t});ls.push(cu);return ls.slice(0,max)}
+
+function draw(cv,t,d,s,l,hl,bx,sk){
+ var c=cv.getContext("2d"),W=1012,H=638,P=lay(l);c.clearRect(0,0,W,H);
+ var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,t.a);g.addColorStop(1,t.b);
+ c.fillStyle=g;c.beginPath();c.roundRect(0,0,W,H,44);c.fill();
+ c.save();c.clip();c.fillStyle=t.t;c.globalAlpha=.08;c.beginPath();c.arc(W-40,40,260,0,7);c.fill();c.beginPath();c.arc(60,H+30,200,0,7);c.fill();c.restore();
+ c.textAlign="left";c.direction="ltr";
+ var items=s===0?[["t0",null,"Apple id card"],["name","First & last name",d.name],["aid","Apple id",d.aid],["pid","Pass id",d.pid],["pm","Pass mail",d.pm],["bd","Birthday",d.bd]]
+  :[["t1",null,"Security questions"],["q1","1.",d.q1],["q2","2.",d.q2],["q3","3.",d.q3]];
+ function ol(k,b){if(bx)bx[k]=b;if(hl){c.save();c.globalAlpha=.8;c.strokeStyle=(k===sk)?"#ffd400":t.t;c.setLineDash(k===sk?[]:[8,8]);c.lineWidth=k===sk?5:2;c.strokeRect(b.x,b.y,b.w,b.h);c.restore()}}
+ items.forEach(function(it){var k=it[0],p=P[k],sc=(p.sz||100)/100,fam=p.f?'"'+p.f+'",'+FB:FB,b;
+  c.globalAlpha=1;c.fillStyle=p.c||t.t;
+  if(!it[1]){c.font="700 "+Math.round(44*sc)+"px "+fam;var w=c.measureText(it[2]).width;c.fillText(it[2],p.x,p.y);b={x:p.x-10,y:p.y-50*sc,w:w+20,h:68*sc}}
+  else{c.globalAlpha=.65;c.font="400 "+Math.round(24*sc)+"px "+fam;c.fillText(it[1],p.x,p.y);var lw=c.measureText(it[1]).width;c.globalAlpha=1;
+   var v=it[2]||"—",av=W-p.x-30,mw=0,n=1;
+   if(s===0){c.font="600 "+Math.round(34*sc)+"px "+fam;while(c.measureText(v).width>av&&v.length>2)v=v.slice(0,-2);c.fillText(v,p.x,p.y+40*sc);mw=c.measureText(v).width}
+   else{c.font="500 "+Math.round(30*sc)+"px "+fam;var ls=wrap(c,v,av,2);n=ls.length;ls.forEach(function(x,i){c.fillText(x,p.x,p.y+(40+i*40)*sc);mw=Math.max(mw,c.measureText(x).width)})}
+   b={x:p.x-10,y:p.y-30*sc,w:Math.max(mw,lw)+20,h:(48+n*40)*sc}}
+  ol(k,b)});
+ P.ex.forEach(function(e){if(e.s!==s)return;var w=e.z,h=e.z;c.globalAlpha=1;
+  if(e.t==="e"){c.font=e.z+"px 'Apple Color Emoji','Segoe UI Emoji',system-ui,sans-serif";c.textBaseline="top";c.fillStyle="#000";c.fillText(e.v,e.x,e.y);c.textBaseline="alphabetic";w=h=e.z*1.25}
+  else if(e.t==="v"){c.save();c.translate(e.x,e.y);c.scale(e.z/100,e.z/100);c.fillStyle=e.c||"#fff";c.fill(VEC[e.v]);c.restore()}
+  else{var im=img(e);if(im.complete&&im.naturalWidth){h=e.z*im.naturalHeight/im.naturalWidth;c.drawImage(im,e.x,e.y,e.z,h)}}
+  ol("x"+e.id,{x:e.x,y:e.y,w:w,h:h})})}
+
+function drawTile(cv,i){draw(cv,T[i],{},tside[i]||0,T[i].def||{},false)}
+function renderDesigns(){var h=$("designs");h.innerHTML="";
+ T.forEach(function(t,i){var w=document.createElement("div");w.className="tile";
+  var b=document.createElement("button");b.className="pick";var cv=document.createElement("canvas");cv.width=1012;cv.height=638;drawTile(cv,i);
+  var sp=document.createElement("span");sp.className="nm";sp.textContent=t.n;b.appendChild(cv);b.appendChild(sp);
+  b.onclick=function(){sel=i;["f_name","f_id","f_pid","f_pm","f_bd","f_q1","f_q2","f_q3"].forEach(function(x){$(x).value=""});live();show("s2")};
+  var f=document.createElement("button");f.className="mini fl";f.textContent="پشت/رو";f.onclick=function(e){e.stopPropagation();tside[i]=tside[i]?0:1;drawTile(cv,i)};
+  var d=document.createElement("button");d.className="mini dl";d.textContent="حذف";arm(d,function(){T.splice(i,1);tside={};sv("aic_T",T);renderDesigns()},"مطمئنی؟");
+  w.appendChild(b);w.appendChild(f);w.appendChild(d);h.appendChild(w)});
+ var a=document.createElement("button");a.className="add";a.innerHTML="<b>+</b>افزودن کارت";a.onclick=function(){cprev();show("s4")};h.appendChild(a)}
+function live(){if(T[sel])draw($("live"),T[sel],data(),0,T[sel].def||L,false)}
+function cprev(){draw($("cprev"),{a:$("c_1").value,b:$("c_2").value,t:$("c_t").value},{},0,{},false)}
+function refresh(){rd();live();if($("s1").classList.contains("on"))renderDesigns();if($("s5").classList.contains("on"))renderArch()}
+["f_name","f_id","f_pid","f_pm","f_bd"].forEach(function(i){$(i).addEventListener("input",live)});
+["c_1","c_2","c_t"].forEach(function(i){$(i).addEventListener("input",cprev)});
+$("tc").onclick=function(){show("s1")};$("td").onclick=function(){show("s6")};$("ta").onclick=function(){renderArch();show("s5")};
+$("b2").onclick=$("b4").onclick=function(){show("s1")};
+$("b3").onclick=function(){show(cur&&cur.fromArch?"s5":"s2")};
+$("c_add").onclick=function(){T.push({n:$("c_name").value.trim()||"کارت "+(T.length+1),a:$("c_1").value,b:$("c_2").value,t:$("c_t").value});$("c_name").value="";sv("aic_T",T);renderDesigns();show("s1");toast("کارت اضافه شد")};
+
+function rd(){if(cur&&$("s3").classList.contains("on")){boxes={};draw($("out"),cur.t,cur.d,side,cur.lay,true,boxes,selK)}}
+function setSide(s){side=s;selK=null;$("t0").classList.toggle("on",s===0);$("t1").classList.toggle("on",s===1);rd();updPanel()}
+$("t0").onclick=function(){setSide(0)};$("t1").onclick=function(){setSide(1)};
+$("prep").onclick=function(){if(!T[sel]){toast("اول یک کارت اضافه کن");return}
+ var lc=lay(T[sel].def||L);cur={id:Date.now(),t:T[sel],d:data(),lay:lc,fromArch:false};
+ AR.unshift({id:cur.id,t:cl(cur.t),d:cur.d,lay:cl(lc),at:cur.id});sv("aic_A",AR);openOut()};
+function openOut(){$("cap").textContent=WARN;show("s3");setSide(0)}
+function persist(){L=cl(cur.lay);sv("aic_L",L);AR.forEach(function(a){if(a.id===cur.id)a.lay=cl(cur.lay)});sv("aic_A",AR)}
+$("reset").onclick=function(){var i=tIdx(cur.t);cur.lay=lay(i>=0?T[i].def:null);selK=null;persist();rd();updPanel()};
+$("mkdef").onclick=function(){var i=tIdx(cur.t);if(i<0){toast("این طرح دیگر وجود ندارد");return}T[i].def=cl(cur.lay);sv("aic_T",T);toast("چیدمان جدید، پیش‌فرض این کارت شد")};
+
+function sObj(){if(!selK)return null;if(selK[0]==="x"){var r=null;cur.lay.ex.forEach(function(e){if("x"+e.id===selK)r=e});return r}return cur.lay[selK]}
+function isEx(){return selK&&selK[0]==="x"}
+function updPanel(){var o=sObj();$("spt").hidden=!!o;$("spc").hidden=!o;if(!o)return;var x=isEx(),sz=$("sz");
+ $("fr").hidden=x;$("all").hidden=x;$("del").hidden=!x;
+ sz.min=x?30:50;sz.max=x?500:250;sz.value=x?o.z:(o.sz||100);
+ $("cl").value=x?(o.c||"#ffffff"):(o.c||cur.t.t);$("cl").parentNode.hidden=x&&o.t!=="v";$("fs").value=o.f||""}
+function fillFonts(){var s=$("fs");s.innerHTML="";[["","وزیرمتن (پیش‌فرض)"],["Arial","Arial"],["Georgia","Georgia"],["Courier New","Courier New"],["Brush Script MT","Script"]].concat(AF.map(function(f){return[f.n,f.n+" ★"]})).forEach(function(a){var o=document.createElement("option");o.value=a[0];o.textContent=a[1];s.appendChild(o)})}
+function setP(p,v){var o=sObj();if(!o)return;if(isEx()){if(p==="sz")o.z=+v;else o.c=v}else{if(p==="sz")o.sz=+v;else if(p==="c")o.c=v;else o.f=v}rd()}
+$("sz").oninput=function(){setP("sz",this.value)};$("sz").onchange=persist.bind(null);
+$("cl").oninput=function(){setP("c",this.value)};$("cl").onchange=function(){persist()};
+$("fs").onchange=function(){setP("f",this.value);persist()};
+$("sz").onchange=function(){persist()};
+$("all").onclick=function(){var o=sObj();if(!o||isEx())return;Object.keys(DEF).forEach(function(k){cur.lay[k].f=o.f;cur.lay[k].c=o.c});persist();rd();toast("روی همه متن‌ها اعمال شد")};
+$("del").onclick=function(){cur.lay.ex=cur.lay.ex.filter(function(e){return"x"+e.id!==selK});selK=null;persist();rd();updPanel()};
+$("aFont").onclick=function(){$("fFont").click()};
+$("fFont").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var n=f.name.replace(/\.[^.]+$/,"").replace(/[^\w\- ]/g,"")||"Font"+Date.now();
+ var ff=new FontFace(n,"url("+r.result+")");ff.load().then(function(x){document.fonts.add(x);AF.push({n:n,u:r.result});sv("aic_F",AF);fillFonts();$("fs").value=n;setP("f",n);persist();toast("فونت اضافه شد")},function(){toast("فایل فونت معتبر نیست")})};r.readAsDataURL(f);this.value=""};
+AF.forEach(function(f){new FontFace(f.n,"url("+f.u+")").load().then(function(x){document.fonts.add(x);refresh()},function(){})});fillFonts();
+
+function addEx(t,v,z,c){cur.lay.ex.push({id:Date.now()+""+Math.floor(Math.random()*999),s:side,t:t,v:v,x:380,y:230,z:z,c:c||"#ffffff"});
+ selK="x"+cur.lay.ex[cur.lay.ex.length-1].id;persist();rd();updPanel()}
+$("aLogo").onclick=function(){$("fLogo").click()};
+$("fLogo").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){
+ var k=Math.min(1,320/i.naturalWidth),c=document.createElement("canvas");c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+ addEx("i",c.toDataURL("image/png"),180)};i.src=r.result};r.readAsDataURL(f);this.value=""};
+$("aEmo").onclick=function(){var p=$("pk");p.innerHTML="";EMO.forEach(function(e){var b=document.createElement("button");b.textContent=e;b.onclick=function(){addEx("e",e,90)};p.appendChild(b)})};
+$("aVec").onclick=function(){var p=$("pk");p.innerHTML="";Object.keys(VP).forEach(function(k){var b=document.createElement("button");b.innerHTML='<svg viewBox="0 0 100 100"><path d="'+VP[k]+'"/></svg>';b.onclick=function(){addEx("v",k,110,"#ffffff")};p.appendChild(b)})};
+
+var drag=null,cv=$("out");
+function pt(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*1012/r.width,y:(e.clientY-r.top)*638/r.height}}
+cv.addEventListener("pointerdown",function(e){var p=pt(e),hit=null;
+ for(var k in boxes){var b=boxes[k];if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h)hit=k}
+ selK=hit;if(hit){var o=sObj();drag={dx:p.x-o.x,dy:p.y-o.y};cv.setPointerCapture(e.pointerId)}rd();updPanel()});
+cv.addEventListener("pointermove",function(e){if(!drag)return;var p=pt(e),o=sObj();o.x=Math.max(0,Math.min(950,p.x-drag.dx));o.y=Math.max(isEx()?0:40,Math.min(620,p.y-drag.dy));rd()});
+function endDrag(){if(drag){drag=null;persist()}}
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+
+function files(o){return Promise.all([0,1].map(function(s){var c=document.createElement("canvas");c.width=1012;c.height=638;draw(c,o.t,o.d,s,o.lay,false);
+ return new Promise(function(r){c.toBlob(function(b){r(new File([b],"apple-id-card-"+(s+1)+".png",{type:"image/png"}))},"image/png")})}))}
+var CP=window.Capacitor&&Capacitor.Plugins,NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+function b64(f){return new Promise(function(r){var x=new FileReader();x.onload=function(){r(x.result.split(",")[1])};x.readAsDataURL(f)})}
+function nShare(o){return files(o).then(function(fs){return Promise.all(fs.map(function(f){return b64(f).then(function(d){return CP.Filesystem.writeFile({path:f.name,data:d,directory:"CACHE"})})}))}).then(function(rs){return CP.Share.share({title:"Apple id card",text:WARN,files:rs.map(function(r){return r.uri}),dialogTitle:"اشتراک‌گذاری کارت"})})}
+function nSave(o){var M=CP.Media,N="RasaHamrah";
+ function alb(){return M.getAlbums().then(function(r){var a=(r.albums||[]).filter(function(x){return x.name===N})[0];return a||M.createAlbum({name:N}).then(function(){return M.getAlbums()}).then(function(r2){return r2.albums.filter(function(x){return x.name===N})[0]})})}
+ return alb().then(function(a){return Promise.all([0,1].map(function(s){var c=document.createElement("canvas");c.width=1012;c.height=638;draw(c,o.t,o.d,s,o.lay,false);return M.savePhoto({path:c.toDataURL("image/png"),albumIdentifier:a&&a.identifier,fileName:"apple-id-card-"+(s+1)})}))})}
+function shareO(o){if(NATIVE){nShare(o).catch(function(){});return}files(o).then(function(fs){if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs,title:"Apple id card",text:WARN}).catch(function(){})}else toast("اشتراک‌گذاری در این مرورگر پشتیبانی نمی‌شود")})}
+$("save").onclick=function(){if(NATIVE){nSave(cur).then(function(){toast("عکس‌ها در گالری ذخیره شد")},function(){nShare(cur).catch(function(){});toast("از گزینه Save در منوی اشتراک استفاده کن")});return}files(cur).then(function(fs){fs.forEach(function(f,i){setTimeout(function(){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},i*400)});toast("اگر ذخیره نشد، از «اشتراک‌گذاری» و گزینه Save Image استفاده کن")})};
+$("share").onclick=function(){shareO(cur)};
+$("copy").onclick=function(){try{navigator.clipboard.writeText(WARN).then(function(){toast("متن کپی شد")},function(){toast("کپی انجام نشد")})}catch(e){toast("کپی انجام نشد")}};
+
+function renderArch(){var h=$("arch");h.innerHTML="";if(!AR.length){h.innerHTML='<div class="empty">هنوز کارتی در بایگانی نیست.</div>';return}
+ AR.forEach(function(a,i){var r=document.createElement("div");r.className="ar";var c=document.createElement("canvas");c.width=1012;c.height=638;draw(c,a.t,a.d,0,a.lay,false);
+  c.onclick=function(){cur={id:a.id,t:a.t,d:a.d,lay:lay(a.lay),fromArch:true};openOut()};
+  var m=document.createElement("div");m.className="m";m.innerHTML="<b></b><small></small>";m.firstChild.textContent=a.d.name||a.d.aid||"بدون نام";m.lastChild.textContent=new Date(a.at).toLocaleDateString("fa-IR")+" · "+a.t.n;
+  var bs=document.createElement("div");bs.className="bs";var sh=document.createElement("button");sh.textContent="اشتراک";sh.onclick=function(){shareO({t:a.t,d:a.d,lay:a.lay})};
+  var d=document.createElement("button");d.className="d";d.textContent="حذف";arm(d,function(){AR.splice(i,1);sv("aic_A",AR);renderArch()},"مطمئنی؟");
+  bs.appendChild(sh);bs.appendChild(d);r.appendChild(c);r.appendChild(m);r.appendChild(bs);h.appendChild(r)})}
+
+var CAL={j:"persian",g:"gregory",h:"islamic-umalqura"},FM={};
+function fmt(k,o,loc){var key=k+loc;return FM[key]||(FM[key]=new Intl.DateTimeFormat(loc+"-u-ca-"+CAL[k]+(loc==="en"?"-nu-latn":""),Object.assign({timeZone:"UTC"},o)))}
+function fromG(dt,k){var o={};fmt(k,{year:"numeric",month:"numeric",day:"numeric"},"en").formatToParts(dt).forEach(function(x){o[x.type]=+x.value});return[o.year,o.month,o.day]}
+function toG(k,y,m,d){var est;if(k==="g"){var t=new Date(Date.UTC(2000,m-1,d));t.setUTCFullYear(y);return(t.getUTCMonth()===m-1&&t.getUTCDate()===d)?t:null}
+ est=k==="j"?Date.UTC(y+621,2,21)+((m-1)*30.5+d-1)*864e5:Date.UTC(622,6,16)+((y-1)*354.367+(m-1)*29.53+d-1)*864e5;
+ for(var i=0;i<=60;i++)for(var s=1;s>=-1;s-=2){var t2=new Date(est+s*i*864e5+432e5),r=fromG(t2,k);if(r[0]===y&&r[1]===m&&r[2]===d)return t2}return null}
+function p2(n){return(n<10?"0":"")+n}
+$("dgo").onclick=function(){var ty=$("dt").value,a=ty[0],b=ty[1],y=+$("dy").value,m=+$("dm").value,d=+$("dd").value,r=$("dres");
+ if(!y||!m||!d){r.textContent="سال، ماه و روز را وارد کن";return}
+ var g=toG(a,y,m,d);if(!g){r.textContent="تاریخ نامعتبر است";return}
+ var o=b==="g"?[g.getUTCFullYear(),g.getUTCMonth()+1,g.getUTCDate()]:fromG(g,b);
+ r.innerHTML=o[0]+"/"+p2(o[1])+"/"+p2(o[2])+"<small></small>";
+ try{r.lastChild.textContent=fmt(b,{day:"numeric",month:"long",year:"numeric",weekday:"long"},"fa").format(g)}catch(e){}};
+$("dtd").onclick=function(){var o=fromG(new Date(),$("dt").value[0]);$("dy").value=o[0];$("dm").value=o[1];$("dd").value=o[2]};
+
+renderDesigns();live();
+</script>
+</body>
+</html>
